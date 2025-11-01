@@ -160,13 +160,13 @@
         document.getElementById("hum").textContent = msg;
       }
       else if (topic === "esp8266/soil") {
-  const raw = parseInt(msg);
-  if (!isNaN(raw)) {
-    const moisture = Math.min(Math.max((raw / 1023) * 100, 0), 100);
-    updateSoilMoisture(Math.round(moisture));
-  }
-}
-
+        const raw = parseInt(msg);
+        if (!isNaN(raw)) {
+          // ✅ 0 = dry, 1023 = wet
+          const moisture = Math.min(Math.max((raw / 1023) * 100, 0), 100);
+          updateSoilMoisture(Math.round(moisture));
+        }
+      }
     });
 
     function updateSoilMoisture(value) {
